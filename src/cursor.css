@@ -1,0 +1,31 @@
+.cursor-layer {
+  --accent:#305cd6;
+  --tip:#132856;
+  position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden;
+  visibility:hidden;contain:strict;
+}
+[data-theme=dark] .cursor-layer,.opening .cursor-layer {--accent:#afcbff;--tip:#fff}
+.cursor-ready .cursor-layer {visibility:visible}
+.cursor-ready,.cursor-ready * {cursor:none!important}
+.cursor-layer i {position:absolute;top:0;left:0;pointer-events:none;will-change:transform}
+.cursor-dot {
+  margin:-3px; width:6px;height:6px;border-radius:100%;
+  background:var(--tip);box-shadow:0 0 0 1px #fff9,0 0 0 1.5px #14255466;
+}
+.cursor-glint {width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 70%)}
+.cursor-ring::before,.cursor-wave {
+  content:"";display:block;border:1px solid var(--accent);border-radius:50%;
+  width:32px;height:32px;margin:-16px;
+  box-shadow:0 0 0 1px #ffffff40,0 0 14px #628fff24;
+}
+.cursor-ring::before {
+  opacity:.76;transition:transform .32s cubic-bezier(.22,.9,.36,1.18),border-radius .32s,background-color .28s;
+}
+.cursor-wave {width:54px;height:54px;margin:-27px}
+[data-kind=control] .cursor-ring::before {transform:scale(1.6);background:#81a6ff20;border-radius:44% 56% 46% 54%}
+[data-kind=link] .cursor-ring::before {transform:scale(1.4) rotate(-30deg);border-radius:40% 60%;background:#87aaff26}
+[data-kind=project] .cursor-ring::before {transform:scale(1.84) rotate(45deg);border-radius:30%;border-color:#fff;background:#98baff38;box-shadow:0 0 0 1px #16265070}
+.magnetized {translate:var(--pull-x,0px) var(--pull-y,0px);transition:translate .19s ease-out,background-color .25s,color .25s}
+@media(pointer:coarse),(hover:none),(prefers-reduced-motion:reduce){
+  .cursor-layer {display:none}
+}

@@ -1,0 +1,85 @@
+/* Work and profile share one outer grid. */
+.chapters {overflow:clip}
+#projects {padding-inline:var(--edge);background:var(--surface);border-block:1px solid var(--line)}
+.display,footer h2 {font-weight:670;line-height:1.04;font-size:clamp(38px,5.8vw,126px);letter-spacing:-.065em}
+.display em,footer em,.statement em {color:var(--blue);font-style:normal}
+small {font-size:clamp(12px,.9vw,17px);font-weight:520;letter-spacing:.035em}
+.bento {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,1.5vw,36px);margin:7vw var(--edge)}
+.bento section {padding:clamp(26px,3.2vw,82px);border:1px solid var(--line);border-radius:clamp(23px,2.3vw,54px);background:var(--surface);overflow:hidden}
+.bento h2,.bento h3,.profile {letter-spacing:-.045em;line-height:1.16;font-weight:590}
+.bento h2 {display:flex;gap:12px;align-items:center;font-size:clamp(24px,2.25vw,50px);margin-bottom:1em}
+.bento h2 svg {color:var(--blue);flex:none;width:1em;height:1em}
+.bento h3,.profile {font-size:clamp(19px,1.68vw,36px)}
+.bento p {font-size:clamp(15px,1.1vw,23px)}
+#about {grid-column:span 7;background:var(--wash)}
+#about h2 {font-size:clamp(15px,1.2vw,22px);letter-spacing:0;color:var(--blue)}
+#about .statement {font-weight:540;font-size:clamp(26px,2.6vw,60px);line-height:1.14;color:var(--ink);letter-spacing:-.045em;margin:.8em 0}
+#skills {grid-column:span 5}
+.stack {display:flex;gap:clamp(6px,.85vw,18px);margin:2.4vw 0}
+.stack button {border-radius:28%;background:var(--wash);display:grid;place-items:center;width:17%;max-width:82px;aspect-ratio:1;transition:translate .3s,background-color .3s}
+.stack button:hover {translate:0 -4px}
+.stack svg {width:46%;height:auto}
+.stack [aria-pressed=true] {color:white;background:var(--solid)}
+#skill-list p {margin-top:12px;animation:stack-in .35s ease-out}
+@keyframes stack-in {from{opacity:.4;transform:translateY(6px)}}
+#education {grid-column:span 6;grid-row:span 2}
+.timeline {position:relative;padding-left:30px;border-left:1px solid var(--line);margin:32px 0 0 6px}
+.progress-line {position:absolute;left:-1px;inset-block:0;width:2px;background:var(--blue)}
+.timeline li::before {content:"";position:absolute;left:-6px;margin-top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--wash)}
+.timeline li+li {margin-top:clamp(32px,4vw,80px)}
+.step small {color:var(--blue)}
+.step h3 {margin:10px 0 5px}
+.step strong {display:block;margin-top:6px;font-weight:580;font-size:clamp(15px,1.24vw,24px)}
+#certifications,#internship {grid-column:span 6}
+details {border-top:1px solid var(--line)}
+summary {display:flex;justify-content:space-between;gap:24px;align-items:center;letter-spacing:-.025em;line-height:1.35;font-size:clamp(16px,1.4vw,28px);font-weight:530;padding:1.1em 0}
+summary::-webkit-details-marker {display:none}
+summary:hover,details[open] summary {color:var(--blue)}
+summary svg {flex:none;transition:rotate .28s}
+details[open] svg {rotate:45deg}
+details p {padding-bottom:18px}
+#internship {background:var(--wash);position:relative;isolation:isolate}
+#internship small {color:var(--blue)}
+#internship h2 {margin:.8em 0 .55em}
+#internship p {max-width:75%}
+.orbit {position:absolute;right:-14%;bottom:-24%;width:47%;aspect-ratio:1;border-radius:55% 39% 57% 42%;background:linear-gradient(140deg,#dbedff,#8fa8eb 23%,#514fac 40%,#d7deff 57%,#8596e1 80%);mask:radial-gradient(circle,transparent 32%,black 33%);z-index:-1;opacity:.75}
+#profiles {grid-column:span 8}
+.profile,.pill,.end,.end a,.email,footer small {display:flex;align-items:center;gap:12px}
+.profile {border-top:1px solid var(--line);padding:.8em 0;transition:color .26s}
+.profile span {margin-left:auto;color:var(--muted);font-size:clamp(13px,1vw,22px);letter-spacing:-.02em}
+.profile svg,.email svg,.pill svg {transition:translate .28s}
+:is(.profile,.email,.pill):hover svg {translate:3px -3px}
+.profile:hover,.end a:hover {color:var(--blue)}
+#resume {grid-column:span 4;background:var(--solid);color:white;display:flex;flex-direction:column;align-items:flex-start}
+#resume h2 {font-size:clamp(34px,3.5vw,76px);margin-top:auto;padding-top:55px}
+.pill {border-radius:99px;border:1px solid #ffffffaa}
+.pill:hover {background:white;color:var(--solid)}
+footer {border-top:1px solid var(--line);padding:7vw var(--edge) 2.5rem;background:radial-gradient(ellipse at 80% 100%,#9397ff28,transparent 65%),var(--surface)}
+footer small {color:var(--blue)}
+footer h2 {font-size:clamp(42px,10vw,208px);margin:2vw 0}
+.email {width:fit-content;font-size:clamp(17px,2.3vw,48px);letter-spacing:-.03em}
+.email svg {width:1em;height:auto}
+.email:hover {color:var(--blue)}
+.end {margin-top:7vw;padding-top:24px;border-top:1px solid var(--line);font-size:clamp(13px,1vw,20px);gap:20px}
+.end span {margin-right:auto}
+.end a {min-height:44px;gap:6px}
+.end svg {width:1.2em}
+@media(max-width:900px){
+  .bento {grid-template-columns:minmax(0,1fr)}
+  .bento section[id] {grid-column:1;grid-row:auto}
+  .stack {margin:20px 0;gap:12px}
+  .stack button {max-width:62px}
+  .profile {gap:8px}
+  .profile svg {width:18px}
+  footer {padding-block:56px 24px}
+  .end {flex-wrap:wrap;justify-content:space-between;gap:6px}
+  .end span {width:100%}
+  .orbit {width:32%;right:-6%}
+}
+@media(max-width:420px){
+  .profile {display:grid;grid-template-columns:1fr auto}
+  .profile span {grid-row:2;margin:0}
+  .profile svg {grid-row:1/3;grid-column:2}
+  .timeline {padding-left:20px}
+}
+@media(prefers-reduced-motion:reduce){.stack button:hover,.profile:hover svg,.email:hover svg,.pill:hover svg {translate:none}}
